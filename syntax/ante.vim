@@ -7,6 +7,8 @@ syn match anType '\w\@<![A-Z]\w*'
 syn match anOp '[+^\-*/%@=<>|!?~\\]'
 syn match anOp ':='
 
+syn match attribute '#\w\+'
+
 syn match comment '//.*$' contains=notes,mlcmt
 syn region mlcmt start='/\*' end='\*/' contains=notes
 syn region quote start='`' end='`' contains=comment,mlcmt,anFnCall,stringLiteral,charLiteral,integerLiteral,doubleLiteral,anType,anOp,anKeywords
@@ -17,10 +19,10 @@ syn match anModule '\<[A-Z]\w*\.'
 
 syn keyword anKeywords if else import with for while is move self
 syn keyword anKeywords in do recur given resume pure implicit once
-syn keyword anKeywords return fn opaque where derive forward ability
+syn keyword anKeywords return fn opaque where derive ability
 syn keyword anKeywords impl match trait module export as hiding
 syn keyword anKeywords type and loop can effect handle extern break continue
-syn keyword anKeywords or not then do via comptime var handler
+syn keyword anKeywords or not then do via comptime var
 
 syn keyword anKeywords forall exists
 
@@ -57,7 +59,7 @@ let b:current_syntax = "an"
 hi def link notes          Todo
 hi def link comment        Comment
 hi def link mlcmt          Comment
-hi def link preproc        PreProc
+hi def link attribute      PreProc
 hi def link quote          PreProc
 hi def link anOp           Keyword
 hi def link anKeywords     Keyword
